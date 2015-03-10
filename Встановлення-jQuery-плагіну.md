@@ -6,12 +6,14 @@
 
 ***
 
-`<!-- jquery & google maps -->
+<code>
+<!-- jquery & google maps -->
 <script src="http://code.jquery.com/jquery-latest.min.js" type="text/javascript"></script>
 <script src="http://maps.google.com/maps/api/js?sensor=false" type="text/javascript"></script>
 <!-- smartdelivery plugin -->
 <script src="http://smartdelivery.in.ua/public/jquery-plugin/smartdelivery.js" type="text/javascript"></script>
-<link href="http://smartdelivery.in.ua/public/jquery-plugin/smartdelivery.css" rel="stylesheet" type="text/css">`
+<link href="http://smartdelivery.in.ua/public/jquery-plugin/smartdelivery.css" rel="stylesheet" type="text/css">
+</code>
 
 Стандартний код запуску плагіна можна розмістити у тег HEAD вашої веб-сторінки, або наприкінці тегу BODY:
 <script type="text/javascript">
@@ -25,4 +27,4 @@ $('#warehouse').val($(this).smartdelivery('getHouse').t);
 },
 }); 
 });
-</script>`
+</script>
