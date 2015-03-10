@@ -36,15 +36,16 @@ $(function() {
 
 Параметри вказуються під час ініціалізації плагіну.
 
+### Події
+
 <table class="smaller-padding">
         <tr>
-            <th colspan="2">Параметр</th>
+            <th>Параметр</th>
             <th>За замовчуванням</th>
             <th>Очікуваний тип</th>
             <th>Призначення</th>
         </tr>
         <tr>
-            <th rowspan="6">Події</th>
             <td>getCity</td>
             <td>null</td>
             <td>function</td>
@@ -80,8 +81,18 @@ $(function() {
             <td>boolean</td>
             <td>Цей параметр визначає, чи закриється форма, коли клієнт обере склад у списку або на мапі</td>
         </tr>
+</table>
+
+### Зовнішній вигляд
+
+<table class="smaller-padding">
         <tr>
-            <th rowspan="6">Зовнішній вигляд</th>
+            <th>Параметр</th>
+            <th>За замовчуванням</th>
+            <th>Очікуваний тип</th>
+            <th>Призначення</th>
+        </tr>
+        <tr>
             <td>language</td>
             <td>'ua'</td>
             <td>string(ua|ru|en)</td>
