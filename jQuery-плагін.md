@@ -1,6 +1,6 @@
 # Встановлення плагіну
 
-Щоб smartdelivery API запрацював у вас на сайті, можна встановити на ньому спеціальний jQuery плагін.
+Щоб діалог Smartdelivery запрацював у вас на сайті, треба встановити на ньому спеціальний jQuery плагін.
 
 Для цього має бути підключені бібліотеки – **jQuery**, **Google Maps API** та два файли самого плагіну – код у javascript-файлі та таблицю стилів css.
 
@@ -11,8 +11,8 @@
 <script src="http://code.jquery.com/jquery-latest.min.js" type="text/javascript"></script>
 <script src="http://maps.google.com/maps/api/js?sensor=false" type="text/javascript"></script>
 <!-- smartdelivery plugin -->
-<script src="http://smartdelivery.in.ua/public/jquery-plugin/smartdelivery.js" type="text/javascript"></script>
-<link href="http://smartdelivery.in.ua/public/jquery-plugin/smartdelivery.css" rel="stylesheet" type="text/css">
+<script src="http://static.smartdelivery.com.ua/v1/dialog/smartdelivery.js" type="text/javascript"></script>
+<link href="http://static.smartdelivery.com.ua/v1/dialog/smartdelivery.css" rel="stylesheet" type="text/css">
 ```
 
 Стандартний код запуску плагіна можна розмістити у тег HEAD вашої веб-сторінки, або наприкінці тегу BODY. В цьому прикладі плагін буде працювати наступним чином – коли користувач натисне на _#smartdelivery_, з'явиться форма smartdelivery і покаже склади міста, яке вказане у _#city_. Коли користувач натисне на склад, плагін запише його адресу у _#warehouse_.
@@ -102,31 +102,31 @@ $(function() {
             <td>onlyServices</td>
             <td>[]</td>
             <td>array</td>
-            <td>Внутрішні коди тільки тих сервісів, які треба показати. Якщо параметр залишити пустим, то будуть показані всі доступні сервіси</td>
+            <td>Масив внутришніх аліасів тільки тих сервісів, які треба показати. Якщо параметр залишити пустим, то будуть показані всі доступні сервіси</td>
         </tr>
         <tr>
             <td>dialogWidth</td>
-            <td>'900px'</td>
-            <td>string</td>
-            <td>Ширина діалогу</td>
+            <td>null</td>
+            <td>int</td>
+            <td>Ширина діалогу, за замовчуванням це 80% ширини екрану</td>
         </tr>
         <tr>
             <td>dialogHeight</td>
-            <td>'500px'</td>
-            <td>string</td>
-            <td>Висота діалогу</td>
+            <td>null</td>
+            <td>int</td>
+            <td>Висота діалогу, за замовчуванням це 70% висоти екрану</td>
         </tr>
         <tr>
             <td>servicesWidth</td>
-            <td>'350px'</td>
-            <td>string</td>
-            <td>Ширина списку складів, мапа заповнює все вільне місце автоматично</td>
+            <td>null</td>
+            <td>int</td>
+            <td>Ширина списку складів, за замовчуванняц це третина ширини діалогу. Мапа заповнює все вільне місце автоматично</td>
         </tr>
         <tr>
-            <td>showCopyright</td>
-            <td>true</td>
-            <td>boolean</td>
-            <td>Параметр визначає, чи показувати на формі підпис сайту smartdelivery</td>
+            <td>staticHref</td>
+            <td>http://static.smartdelivery.com.ua/v1/</td>
+            <td>string</td>
+            <td>Посилання на директорію зі статичними файлами. Детальніше про це у частині про зовнішній вигляд діалогу</td>
         </tr>
 </table>
 
@@ -186,7 +186,7 @@ $(function() {
         </tr>
         <tr>
             <td>service_sdcode</td>
-            <td>SNP</td>
+            <td>novaposha</td>
             <td>Внутрішній код smartdelivery для сервісу</td>
         </tr>
         
