@@ -146,6 +146,6 @@ API може відповідати у двох форматах: JSON(за за
 | unknown action     | вказана команда не існує           |
 | unknown format     | вказаний формат відповіді не існує |
 | unknown language   | вказана мова не підтримується      |
-| unknown service alias given   | вказано непідтримуваний аліас сервісу |
+| unknown service alias  | вказано непідтримуваний аліас сервісу |
 | city not defined   | не вказано місто                   |
 | city not found     | вказаного міста немає у базі даних |
