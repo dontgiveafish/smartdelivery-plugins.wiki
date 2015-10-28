@@ -1,27 +1,8 @@
-API може відповідати у двох форматах: JSON(за замовчуванням) та XML.
-Відповідь може бути сформована за двома типами: скороченим(за замовчуванням) і повним.
-
-В будь-якому випадку(з можливих чотирьох) відповідь складається із трьох частин - статус, дані, помилки.
-
 ## Структура відповідей
 
-#### Скорочений JSON
+API завжди відповідає у форматі JSON.
 
-```json
-{
-   "status": "value",
-   "messages": [
-      "value",
-      "value",
-      ...
-   ],
-   "data": [
-      "value",
-      "value",
-      ...
-   ]
-}
-```
+Відповідь складається із трьох частин - статус, дані, помилки.
 
 #### Повний JSON
 
@@ -48,91 +29,68 @@ API може відповідати у двох форматах: JSON(за за
    ]
 }
 ```
-
-#### Скорочений XML
-
-```xml
-<?xml version="1.0" encoding="utf-8"?>
-<response>
-   <status>value</status>
-   <messages>
-      <item>value</item>
-      <item>value</item>
-      ...
-   </messages>
-   <data>
-      <item>value</item>
-      <item>value</item>
-      ...
-   </data>
-</response>
-```
-
-#### Повний XML
-```xml
-<?xml version="1.0" encoding="utf-8"?>
-<response>
-   <status>value</status>
-   <messages>
-      <item>value</item>
-      <item>value</item>
-      ...
-   </messages>
-   <data>
-      <item key="value" key="value" ... ></item>
-      <item key="value" key="value" ... ></item>
-      ...
-   </data>
-</response>
-```
-
 ## Приклади відповідей
 
-#### Список сервісів у скороченому XML
+#### Відділення у Вишгороді
 
-Звертаємось до API за такою адресою: http://smartdelivery.in.ua/api/services/type/short/format/xml
+Звертаємось до API за такою адресою: http://api.smartdelivery.com.ua/v1/houses?city=вишгород
 
-``` xml
-<?xml version="1.0" encoding="utf-8"?>
-<response>
-   <status>success</status>
-   <messages></messages>
-   <data>
-      <item>Нова пошта</item>
-      <item>Автолюкс</item>
-   </data>
-</response>
+```json
+{
+    "status": "success",
+    "messages": [],
+    "data": [
+        {
+            "title": "Відділення №1: вул. Кургузова, 14",
+            "phones": "(044) 323-0-222",
+            "latitude": "50.577847741654000",
+            "longitude": "30.475237369537000",
+            "service_title": "Нова пошта",
+            "service_alias": "novaposhta",
+            "city_title": "Вишгород"
+        },
+        {
+            "title": "Відділення №2 (до 30 кг): вул. Київська, 2",
+            "phones": "(044) 323-02-22",
+            "latitude": "50.574159000000000",
+            "longitude": "30.488620000000000",
+            "service_title": "Нова пошта",
+            "service_alias": "novaposhta",
+            "city_title": "Вишгород"
+        },
+        {
+            "title": "Відділення № 3 ( до 30 кг на одне місце): просп. Тараса Шевченко, 2д",
+            "phones": "0-800-500-609",
+            "latitude": "50.581055390000000",
+            "longitude": "30.489709740000000",
+            "service_title": "Нова пошта",
+            "service_alias": "novaposhta",
+            "city_title": "Вишгород"
+        },
+        {
+            "title": "Поштомат №1: вул. Шолуденка, 6в",
+            "phones": "0-800-500-609",
+            "latitude": "50.588804000000000",
+            "longitude": "30.491974000000000",
+            "service_title": "Поштомати Приватбанку",
+            "service_alias": "privatbank",
+            "city_title": "Вишгород"
+        }
+    ]
+}
 ```
 
-#### Відділення у Вишгороді, повний xml
+#### Приклад помилки: непідтримувана мова
 
-Звертаємось до API за такою адресою: http://smartdelivery.in.ua/api/houses/city/Вышгород/type/full/language/ru/format/xml
-
-```xml
-<?xml version="1.0" encoding="utf-8"?>
-<response>
-   <status>success</status>
-   <messages></messages>
-   <data>
-      <item service="Нова пошта" title="Отделение №1: ул. Кургузова, 14" phones="(044) 323-0-222" latitude="50.5782944" longitude="30.4752437" last_update="2014-08-19 22:34:09"></item>
-      <item service="Нова пошта" title="Отделение №2 (до 30 кг): ул. Киевская, 2" phones="(044) 323-02-22" latitude="50.5741590" longitude="30.4752437" last_update="2014-08-19 22:34:09"></item>
-      <item service="Автолюкс" title="ул. Грушевского, 6-а" phones="+38 095 284 39 06" latitude="50.5881440" longitude="30.4876990" last_update="2014-08-27 15:12:06"></item>
-   </data>
-</response>
-```
-
-#### Помилка: невідомий формат
-
-Звертаємось до API за такою адресою: http://smartdelivery.in.ua/api/cities/format/yaml
+Звертаємось до API за такою адресою: http://api.smartdelivery.com.ua/v1/cities?language=kz
 Відповідь повертається у стандартному форматі JSON.
 
 ```json
 {
-   "status": "fail",
-   "messages": [
-      "unknown format"
-   ],
-   "data": []
+    "status": "fail",
+    "messages": [
+        "unknown language"
+    ]
 }
 ```
 
@@ -144,7 +102,6 @@ API може відповідати у двох форматах: JSON(за за
 | ------------------ | ---------------------------------- |
 | action not defined | не вказана команда                 |
 | unknown action     | вказана команда не існує           |
-| unknown format     | вказаний формат відповіді не існує |
 | unknown language   | вказана мова не підтримується      |
 | unknown service alias  | вказано непідтримуваний аліас сервісу |
 | city not defined   | не вказано місто                   |
